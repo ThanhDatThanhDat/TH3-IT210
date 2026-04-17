@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm công việc mới</title>
+</head>
+<body>
+<h1>Thêm công việc mới</h1>
+<form action="#" th:action="@{/tasks}" th:object="${taskItem}" method="post">
+    <div>
+        <label for="id">Mã công việc:</label>
+        <input type="text" id="id" th:field="*{id}" />
+        <span th:if="${error}" style="color:red;">${error}</span>
+    </div>
+    <div>
+        <label for="title">Tên công việc:</label>
+        <input type="text" id="title" th:field="*{title}" />
+    </div>
+    <div>
+        <label for="deadline">Hạn hoàn thành:</label>
+        <input type="date" id="deadline" th:field="*{deadline}" />
+    </div>
+    <div>
+        <label for="priority">Mức độ ưu tiên:</label>
+        <select id="priority" th:field="*{priority}">
+            <option value="HIGH">Cao</option>
+            <option value="MEDIUM">Trung bình</option>
+            <option value="LOW">Thấp</option>
+        </select>
+    </div>
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
